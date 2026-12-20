@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 14 · Grupo 8 | Tu laboratorio de IA local</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-badge">G8</span>
+        <span class="brand-text">Práctica 14 · IA Local</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#hardware">Hardware</a>
+        <a href="#carga">Carga</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#muestreo">Muestreo</a>
+        <a href="#documento">Documento</a>
+        <a href="#preset">Preset</a>
+        <a href="#experimento">Experimento</a>
+        <a href="#analisis">Análisis</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="pill pill-accent">Grupo 8</span>
+            <span class="pill pill-outline">Módulo 14 · LM Studio</span>
+            <span class="pill pill-outline">Think desactivado</span>
+          </div>
+          <h1>Práctica 14: Tu laboratorio de IA local</h1>
+          <p class="hero-lead">
+            Medición del rendimiento real del equipo con <strong>LM Studio</strong> y análisis del impacto de la
+            cuantización, la longitud de contexto, los parámetros de muestreo, los documentos adjuntos y la
+            salida estructurada JSON con la familia <strong>Qwen3 8B</strong>.
+          </p>
+
+          <div class="callout callout-info hero-alert">
+            <strong>Estado de la práctica:</strong>
+            Hecho. Resultados y capturas recopilados en esta página.
+          </div>
+
+          <!-- KPI SUMMARY -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">GPU detectada</span>
+              <strong class="kpi-value">RTX 5060 Ti</strong>
+              <span class="kpi-sub">15,90 GB VRAM · CUDA</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">RAM del sistema</span>
+              <strong class="kpi-value">31,80 GB</strong>
+              <span class="kpi-sub">AMD Ryzen 5 5500</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Pareja asignada</span>
+              <strong class="kpi-value">Qwen3 8B</strong>
+              <span class="kpi-sub">Q3_K_M vs Q4_K_M</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Velocidad media</span>
+              <strong class="kpi-value">~70,6 tok/s</strong>
+              <span class="kpi-sub">Q3: 70,64 · Q4: 70,58</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- INTEGRANTES EDITABLES -->
+        <aside class="members-card" aria-labelledby="membersTitle">
+          <div class="card-header-inline">
+            <h2 id="membersTitle">Integrantes · Grupo 8</h2>
+            <span class="badge badge-accent" id="membersStatus">Hecho</span>
+          </div>
+          <p class="muted small">
+            Añade los nombres y apellidos de los miembros del Grupo 8. Los cambios se guardan
+            automáticamente en este navegador.
+          </p>
+
+          <ul class="members-list" id="membersList"></ul>
+
+          <form class="member-form" id="memberForm" autocomplete="off">
+            <label for="memberInput" class="sr-only">Nombre del integrante</label>
+            <input
+              type="text"
+              id="memberInput"
+              placeholder="Ej.: Nombre Apellido"
+              maxlength="80"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Añadir</button>
+          </form>
+
+          <div class="group-spec">
+            <h3>Asignación del Grupo 8</h3>
+            <ul>
+              <li><strong>Modelos:</strong> Qwen3 8B (Q3_K_M y Q4_K_M)</li>
+              <li><strong>Objeto del cuento:</strong> Un espejo empañado</li>
+              <li><strong>Preguntas doc.:</strong> (a) 1 enero · (b) 70 y 12 años · (c) «El cielo de los íberos»</li>
+              <li><strong>Experimento:</strong> <em>Structured Output</em> JSON (<code>respuesta</code>, <code>seguro</code>)</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. HARDWARE -->
+    <section id="hardware" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <div>
+            <h2>Hardware del equipo</h2>
+            <p class="muted">Configuración registrada en LM Studio → Ajustes → Hardware.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Especificaciones detectadas</h3>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-key">CPU</span>
+                <span class="spec-val">AMD Ryzen 5 5500</span>
+                <span class="spec-note">Compatible · x86_64 · AVX · AVX2</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">Memoria RAM</span>
+                <span class="spec-val">31.80 GB</span>
+                <span class="spec-note">Capacidad total del sistema</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">GPU dedicada</span>
+                <span class="spec-val">NVIDIA GeForce RTX 5060 Ti</span>
+                <span class="spec-note">1 GPU detectada con CUDA · deviceId: 0</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">VRAM dedicada</span>
+                <span class="spec-val">15.90 GB</span>
+                <span class="spec-note">Estado de la GPU: ON</span>
+              </div>
+            </div>
+
+            <h3 class="mt-lg">Ajustes de memoria y seguridad</h3>
+            <ul class="detail-list">
+              <li>
+                <span>Limit Model Offload to Dedicated GPU Memory</span>
+                <span class="badge badge-neutral">OFF</span>
+              </li>
+              <li>
+                <span>Offload KV Cache to GPU Memory</span>
+                <span class="badge badge-accent">ON</span>
+              </li>
+              <li>
+                <span>Model loading guardrails</span>
+                <span class="badge badge-accent">Relaxed</span>
+              </li>
+              <li>
+                <span>Monitor de recursos (en reposo)</span>
+                <span class="badge badge-neutral">0 GB · CPU 0.00%</span>
+              </li>
+            </ul>
+            <p class="muted small mt-sm">
+              Al tener desactivado el límite a VRAM dedicada, LM Studio permite volcar pesos a memoria compartida
+              si la VRAM se llena. En esta práctica ningún modelo supera el 45 % de los 15,90 GB disponibles.
+            </p>
+          </div>
+
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img
+                src="./img/hardware.png"
+                alt="Captura de LM Studio en Settings → Hardware mostrando AMD Ryzen 5 5500, 31.80 GB RAM y NVIDIA GeForce RTX 5060 Ti"
+                loading="lazy"
+              />
+              <div class="shot-fallback">
+                <strong>Captura del equipo</strong>
+                <span>Guarda la imagen de la pág. 1 del PDF como <code>./img/hardware.png</code></span>
+              </div>
+            </div>
+            <figcaption>Ajustes → Hardware en LM Studio (pág. 1 de <code>Capturtas14_IA.pdf</code>).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CARGA -->
+    <section id="carga" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <div>
+            <h2>Memoria estimada al cargar</h2>
+            <p class="muted">Comparativa con 4 096 y 32 768 tokens de <em>Context Length</em> y <em>GPU Offload</em> en 36.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="card mb-md">
+          <h3>Tabla comparativa de Estimated Memory Usage</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Modelo cargado (captura)</th>
+                  <th>GPU Offload</th>
+                  <th>Contexto 4 096</th>
+                  <th>Contexto 32 768</th>
+                  <th>Incremento (caché KV)</th>
+                  <th>% máx. sobre 15,90 GB VRAM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Qwen3 8B</strong>
+                    <span class="tag tag-q3">Q3_K_L</span>
+                    <span class="small muted block">GGUF</span>
+                  </td>
+                  <td class="mono">36</td>
+                  <td class="mono">4,63 GB <span class="muted small">(GPU/Total)</span></td>
+                  <td class="mono">6,57 GB <span class="muted small">(GPU/Total)</span></td>
+                  <td class="mono text-accent">+1,94 GB (+41,9 %)</td>
+                  <td>
+                    <div class="bar-cell">
+                      <span class="mono">41,3 %</span>
+                      <div class="mini-bar"><span style="width: 41.3%"></span></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Qwen3 8B</strong>
+                    <span class="tag tag-q4">Q4_K_M</span>
+                    <span class="small muted block">GGUF</span>
+                  </td>
+                  <td class="mono">36</td>
+                  <td class="mono">5,21 GB <span class="muted small">(GPU/Total)</span></td>
+                  <td class="mono">7,15 GB <span class="muted small">(GPU/Total)</span></td>
+                  <td class="mono text-violet">+1,94 GB (+37,2 %)</td>
+                  <td>
+                    <div class="bar-cell">
+                      <span class="mono">45,0 %</span>
+                      <div class="mini-bar mini-bar-q4"><span style="width: 45.0%"></span></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="row-summary">
+                  <td><strong>Diferencia Q4_K_M − Q3_K_L</strong></td>
+                  <td class="mono">—</td>
+                  <td class="mono">+0,58 GB</td>
+                  <td class="mono">+0,58 GB</td>
+                  <td class="mono">0,00 GB</td>
+                  <td class="muted small">Pesos más grandes en Q4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout callout-info mb-lg">
+          <h3>Explicación del grupo (por qué cambia la memoria)</h3>
+          <blockquote>
+            «Al ampliar el contexto crece la caché KV, y Q4_K_M ocupa más que Q3_K_M porque usa más bits por peso.»
+          </blockquote>
+          <p class="small muted mt-sm">
+            Dato destacable de las propias cifras del equipo: el incremento por pasar de 4 096 a 32 768 tokens es
+            exactamente <strong>+1,94 GB en ambos modelos</strong>, mientras que la diferencia fija entre Q4_K_M y
+            Q3_K_L es de <strong>+0,58 GB</strong> en ambos contextos. Esto confirma que la caché KV depende del
+            tamaño de contexto y la arquitectura, y el peso base depende de los bits por parámetro.
+          </p>
+        </div>
+
+        <div class="shots-grid-4">
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/carga-q3-4096.png" alt="Qwen3 8B Q3_K_L contexto 4096 ocupando 4.63 GB" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/carga-q3-4096.png</code></strong>
+                <span>Pág. 1 del PDF · Q3_K_L · 4096 · 4.63 GB</span>
+              </div>
+            </div>
+            <figcaption>Q3_K_L · 4 096 tok → 4,63 GB (pág. 1)</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/carga-q4-4096.png" alt="Qwen3 8B Q4_K_M contexto 4096 ocupando 5.21 GB" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/carga-q4-4096.png</code></strong>
+                <span>Pág. 2 del PDF · Q4_K_M · 4096 · 5.21 GB</span>
+              </div>
+            </div>
+            <figcaption>Q4_K_M · 4 096 tok → 5,21 GB (pág. 2)</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/carga-q3-32768.png" alt="Qwen3 8B Q3_K_L contexto 32768 ocupando 6.57 GB" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/carga-q3-32768.png</code></strong>
+                <span>Pág. 2 del PDF · Q3_K_L · 32768 · 6.57 GB</span>
+              </div>
+            </div>
+            <figcaption>Q3_K_L · 32 768 tok → 6,57 GB (pág. 2)</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/carga-q4-32768.png" alt="Qwen3 8B Q4_K_M contexto 32768 ocupando 7.15 GB" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/carga-q4-32768.png</code></strong>
+                <span>Pág. 3 del PDF · Q4_K_M · 32768 · 7.15 GB</span>
+              </div>
+            </div>
+            <figcaption>Q4_K_M · 32 768 tok → 7,15 GB (pág. 3)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BENCHMARK -->
+    <section id="benchmark" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <div>
+            <h2>Benchmark de rendimiento</h2>
+            <p class="muted">Medias registradas en el PDF para las cinco preguntas oficiales del enunciado.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="card mb-md">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pregunta del benchmark</th>
+                  <th>Q3_K_M: 1.er token</th>
+                  <th>Q3_K_M: tok/s</th>
+                  <th>Q4_K_M: 1.er token</th>
+                  <th>Q4_K_M: tok/s</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>1. Fotosíntesis</strong>
+                    <span class="small muted block">Explica en tres frases qué es la fotosíntesis.</span>
+                  </td>
+                  <td class="mono">0,856 s</td>
+                  <td class="mono">72,40</td>
+                  <td class="mono">0,440 s</td>
+                  <td class="mono">72,27</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>2. Cinco consejos</strong>
+                    <span class="small muted block">Lista de cinco consejos para estudiar mejor.</span>
+                  </td>
+                  <td class="mono">0,167 s</td>
+                  <td class="mono">71,41</td>
+                  <td class="mono">0,190 s</td>
+                  <td class="mono">71,41</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>3. Traducción</strong>
+                    <span class="small muted block">«Mañana tenemos examen de Historia a primera hora».</span>
+                  </td>
+                  <td class="mono">0,180 s</td>
+                  <td class="mono">70,53</td>
+                  <td class="mono">0,220 s</td>
+                  <td class="mono">70,79</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>4. Tren</strong>
+                    <span class="small muted block">Sale a las 9:40 y tarda 2 h 35 min. ¿A qué hora llega?</span>
+                  </td>
+                  <td class="mono">0,236 s</td>
+                  <td class="mono">70,28</td>
+                  <td class="mono">0,210 s</td>
+                  <td class="mono">70,55</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>5. Poema</strong>
+                    <span class="small muted block">Escribe un poema de cuatro versos sobre la lluvia.</span>
+                  </td>
+                  <td class="mono">0,236 s</td>
+                  <td class="mono">68,61</td>
+                  <td class="mono">0,210 s</td>
+                  <td class="mono">67,87</td>
+                </tr>
+                <tr class="row-summary">
+                  <td><strong>Media (PDF)</strong></td>
+                  <td class="mono"><strong>0,335 s</strong></td>
+                  <td class="mono"><strong>70,64</strong></td>
+                  <td class="mono"><strong>0,25 s</strong></td>
+                  <td class="mono"><strong>70,58</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted mt-sm">
+            Valores medios registrados con los 5 prompts de prueba: <code>0,335 s</code> / <code>70,646 tok/s</code> (Q3) y
+            <code>0,254 s</code> / <code>70,578 tok/s</code> (Q4).
+          </p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="card chart-card">
+            <div class="chart-head">
+              <h3>Velocidad de generación (tok/s)</h3>
+              <span class="muted small">Más alto es mejor</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-q3"></i>Qwen3 8B Q3_K_M</span>
+              <span><i class="swatch swatch-q4"></i>Qwen3 8B Q4_K_M</span>
+            </div>
+            <div class="chart-container" id="chartSpeed" aria-label="Gráfica de velocidad en tokens por segundo"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="chart-head">
+              <h3>Tiempo hasta el 1.er token (segundos)</h3>
+              <span class="muted small">Más bajo es mejor</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-q3"></i>Qwen3 8B Q3_K_M</span>
+              <span><i class="swatch swatch-q4"></i>Qwen3 8B Q4_K_M</span>
+            </div>
+            <div class="chart-container" id="chartTTFT" aria-label="Gráfica de tiempo hasta el primer token en segundos"></div>
+          </article>
+        </div>
+
+        <div class="insights-grid mt-md">
+          <div class="mini-card">
+            <h4>Calentamiento en la pregunta 1</h4>
+            <p class="small muted">
+              En «Fotosíntesis», el primer token tarda bastante más en ambos modelos (<strong>0,856 s</strong> en Q3 y
+              <strong>0,44 s</strong> en Q4) que en las preguntas 2–5 (<strong>0,167–0,236 s</strong>), coherente con
+              la carga inicial/calentamiento del modelo.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>Práctico empate en velocidad</h4>
+            <p class="small muted">
+              La diferencia media de generación es mínima: <strong>0,06 tok/s</strong> (70,64 frente a 70,58 tok/s).
+              Con ambos modelos cabiendo enteros en VRAM, la RTX 5060 Ti absorbe el coste extra de Q4_K_M sin penalizar apenas el ritmo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MUESTREO -->
+    <section id="muestreo" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <div>
+            <h2>Experimento de muestreo</h2>
+            <p class="muted">Principio de un cuento sobre <strong>«un espejo empañado»</strong> con el primer modelo.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="sample-grid">
+          <article class="card sample-card">
+            <div class="sample-top">
+              <span class="tag tag-q3">Temperatura 0,2</span>
+              <span class="small muted">Muy conservador</span>
+            </div>
+            <blockquote class="sample-quote">
+              «En un rincón olvidado de una antigua mansión, bajo el polvo del tiempo»
+            </blockquote>
+          </article>
+
+          <article class="card sample-card">
+            <div class="sample-top">
+              <span class="tag tag-q3">Temperatura 1</span>
+              <span class="small muted">Equilibrio estándar</span>
+            </div>
+            <blockquote class="sample-quote">
+              <strong>El espejo empañado</strong><br />
+              «En un rincón olvidado de una antigua mansión, bajo el polvo del tiempo,»
+            </blockquote>
+          </article>
+
+          <article class="card sample-card">
+            <div class="sample-top">
+              <span class="tag tag-q4">Temperatura 1,6</span>
+              <span class="small muted">Alta aleatoriedad</span>
+            </div>
+            <blockquote class="sample-quote">
+              «En un rincón olvidado de una antigua mansión, bajo el polvo del tiempo»
+            </blockquote>
+          </article>
+
+          <article class="card sample-card">
+            <div class="sample-top">
+              <span class="tag tag-q4">Temperatura 1 + Top K 1</span>
+              <span class="small muted">Determinista (token más probable)</span>
+            </div>
+            <blockquote class="sample-quote">
+              «En una biblioteca olvidada de un castillo abandonado, bajo el polvo de siglos»
+            </blockquote>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. DOCUMENTO -->
+    <section id="documento" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <div>
+            <h2>Pruebas con documento adjunto</h2>
+            <p class="muted">Preguntas y respuestas registradas del Grupo 8.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="card mb-md">
+          <h3>Respuestas registradas</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pregunta (Grupo 8)</th>
+                  <th>Respuesta registrada</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>(a)</strong> ¿Puede ir un grupo escolar el 1 de enero?</td>
+                  <td>
+                    «El 1 de enero no está mencionado como fecha de cierre en las normas. La piscina cierra del 1 al 15
+                    de agosto, por lo que el 1 de enero está abierta. Sin embargo, se debe verificar si hay restricciones
+                    adicionales para grupos escolares (no especificadas en el texto).»
+                  </td>
+                  <td><span class="badge badge-accent">Hecho</span></td>
+                </tr>
+                <tr>
+                  <td><strong>(b)</strong> ¿Cuánto pagan una persona de 70 años y su nieto de 12?</td>
+                  <td>
+                    «Una persona de 70 años (mayor de 65) paga 2,60 €. Su nieto de 12 años (menor de 16) también paga
+                    2,60 €. Total: 5,20 €.»
+                  </td>
+                  <td><span class="badge badge-accent">Hecho</span></td>
+                </tr>
+                <tr>
+                  <td><strong>(c)</strong> ¿A qué hora termina la sesión «El cielo de los íberos»?</td>
+                  <td>
+                    «No se menciona ninguna sesión llamada "El cielo de los íberos" en las normas proporcionadas. Las
+                    actividades disponibles son natación infantil (48 € al trimestre) y horarios específicos para calles
+                    de nado. Por lo tanto, no hay información sobre esta sesión.»
+                  </td>
+                  <td><span class="badge badge-accent">Hecho</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="shots-grid-2 mb-md">
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/doc-adjunto.png" alt="Captura adjuntando el archivo de texto en LM Studio" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/doc-adjunto.png</code></strong>
+                <span>Pág. 4 del PDF · Archivo adjunto</span>
+              </div>
+            </div>
+            <figcaption>Captura del archivo adjunto (pág. 4).</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/doc-respuestas.png" alt="Captura de las respuestas a las tres preguntas del reglamento" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/doc-respuestas.png</code></strong>
+                <span>Pág. 5 del PDF · Respuestas del modelo</span>
+              </div>
+            </div>
+            <figcaption>Captura de las respuestas del modelo (pág. 5).</figcaption>
+          </figure>
+        </div>
+
+        <details class="card accordion">
+          <summary>
+            <span>Ver texto de referencia: <code>reglamento-planetario.txt</code></span>
+            <span class="accordion-hint">Desplegar</span>
+          </summary>
+          <div class="accordion-body">
+            <div class="code-toolbar">
+              <span>reglamento-planetario.txt</span>
+              <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy-target="reglamentoText">Copiar texto</button>
+            </div>
+            <pre class="code-block" id="reglamentoText">REGLAMENTO DE USO DEL PLANETARIO MUNICIPAL DE VALDEMORA DEL RÍO
+
+Artículo 1. Horario. El Planetario abre de martes a domingo. De octubre a mayo, de 10.15 a 19.45 h; de junio a septiembre, de 11.00 a 21.30 h. Permanece cerrado los lunes, el 1 de enero, el 24 de junio (fiesta local de San Juan de la Vega) y el 25 de diciembre.
+
+Artículo 2. Sesiones de cúpula. Hay cuatro sesiones diarias: «Viaje a Proxima» (11.30 h), «El cielo de los íberos» (13.00 h), «Tormentas solares» (17.15 h) y «Noche de Valdemora» (18.45 h, solo viernes y sábados). Cada sesión dura 42 minutos y el aforo máximo de la cúpula es de 86 personas.
+
+Artículo 3. Tarifas. Entrada general: 6,40 €. Reducida (menores de 14 años, mayores de 65, carné joven): 3,90 €. Grupos escolares a partir de 15 alumnos: 2,75 € por alumno, con un docente gratis por cada 12 alumnos. La entrada es gratuita para todo el público el primer miércoles de cada mes.
+
+Artículo 4. Grupos. Los grupos deben reservar con al menos 9 días de antelación en el teléfono 912 555 041 o en el correo reservas@planetario-valdemora.example. Un grupo que llegue más de 10 minutos tarde pierde la sesión y no se devuelve el importe.
+
+Artículo 5. Normas en la cúpula. No se permite comer, beber ni usar flashes. Los teléfonos deben ir en «modo avión». Los menores de 8 años deben ir acompañados de un adulto. No se permite la entrada una vez empezada la sesión.
+
+Artículo 6. Telescopio solar. Los sábados de 12.00 a 14.00 h, si el cielo está despejado, se instala en la terraza un telescopio solar con filtro H-alfa. Es gratuito con la entrada y hay turnos de 3 minutos por persona.
+
+Artículo 7. Accesibilidad. La cúpula tiene 6 plazas para sillas de ruedas y bucle magnético para audífonos. Las sesiones de los domingos a las 11.30 h incluyen interpretación en lengua de signos.
+
+Artículo 8. Objetos perdidos. Se guardan en la taquilla durante 30 días. Pasado ese plazo, se entregan al Ayuntamiento.</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. PRESET -->
+    <section id="preset" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <div>
+            <h2>Preset y System Prompt propio</h2>
+            <p class="muted">Configuración guardada en LM Studio para un uso real de estudio.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="two-col mb-md">
+          <div class="card">
+            <div class="preset-meta">
+              <div>
+                <span class="spec-key">Nombre del Preset</span>
+                <h3 class="mt-xs">Tutor de Sge</h3>
+              </div>
+              <span class="pill pill-accent mono">47 tokens</span>
+            </div>
+
+            <h4 class="mt-md">System Prompt exacto</h4>
+            <blockquote class="sample-quote mt-xs">
+              «Eres un tutor prestigioso de Sistemas de Gestión Empresarial siempre que te pregunte sobre un tema
+              respóndeme detalladamente con ejemplos y termina con una pregunta e autoevaluación»
+            </blockquote>
+
+            <h4 class="mt-md">Prueba realizada</h4>
+            <ul class="detail-list">
+              <li>
+                <span>Pregunta de prueba</span>
+                <span class="mono">«Dime como hago un erp»</span>
+              </li>
+              <li>
+                <span>Modelo</span>
+                <span class="mono">qwen/qwen3-8b</span>
+              </li>
+              <li>
+                <span>Tokens generados / 1.er token</span>
+                <span class="mono">1 142 tok · 0,20 s</span>
+              </li>
+              <li>
+                <span>Velocidad registrada</span>
+                <span class="mono">968.69 tok/sec</span>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/preset-sge.png" alt="Captura del preset Tutor de Sge en LM Studio con su System Prompt de 47 tokens" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/preset-sge.png</code></strong>
+                <span>Pág. 6 del PDF · Preset «Tutor de Sge» (47 tokens)</span>
+              </div>
+            </div>
+            <figcaption>Preset «Tutor de Sge» en LM Studio (pág. 6 del PDF).</figcaption>
+          </figure>
+        </div>
+
+        <details class="card accordion">
+          <summary>
+            <span>Ver respuesta completa del preset a «Dime como hago un erp» (págs. 7–10)</span>
+            <span class="accordion-hint">Desplegar</span>
+          </summary>
+          <div class="accordion-body">
+            <h4>¿Qué es un ERP?</h4>
+            <p class="small muted">
+              Sistema informático (Enterprise Resource Planning) que integra y automatiza operaciones en áreas como:
+              Contabilidad, Recursos humanos, Logística, Ventas, Producción, Compras y Gestión de inventarios.
+            </p>
+
+            <h4 class="mt-md">8 pasos propuestos por el modelo</h4>
+            <ol class="steps-list">
+              <li><strong>Definir los objetivos del ERP:</strong> automatizar procesos, reducir costos, mejorar eficiencia y facilitar decisiones. <em>Ej.: integrar contabilidad, logística y ventas en una sola plataforma.</em></li>
+              <li><strong>Evaluar las necesidades de la empresa:</strong> identificar procesos críticos, puntos débiles y departamentos implicados. <em>Ej.: contabilidad y almacén descoordinados provocando errores de inventario.</em></li>
+              <li><strong>Elegir un proveedor o software ERP:</strong> comparar SAP, Oracle EBS, Microsoft Dynamics, Odoo, etc. según costo, escalabilidad, soporte e integración. <em>Ej.: seleccionar Odoo por bajo costo y facilidad.</em></li>
+              <li><strong>Planificar la implementación:</strong> cronograma realista, responsables e hitos clave. <em>Ej.: dividir el proyecto en análisis, configuración y pruebas.</em></li>
+              <li><strong>Configurar el sistema:</strong> personalizar módulos, flujos de trabajo, usuarios y permisos. <em>Ej.: configurar el módulo de inventario para controlar stock.</em></li>
+              <li><strong>Entrenamiento del personal:</strong> capacitar empleados, crear manuales y hacer talleres prácticos. <em>Ej.: sesiones para contabilidad y logística.</em></li>
+              <li><strong>Pruebas y ajustes:</strong> verificar funcionamiento entre áreas, corregir errores y recoger feedback. <em>Ej.: pruebas piloto para asegurar integración entre módulos.</em></li>
+              <li><strong>Implementar y monitorear:</strong> lanzar en producción, definir KPIs y revisiones periódicas. <em>Ej.: tiempo de procesamiento de pedidos o reducción de errores.</em></li>
+            </ol>
+
+            <h4 class="mt-md">Ejemplo práctico: ERP en una tienda minorista</h4>
+            <div class="table-wrap mt-xs">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Área</th>
+                    <th>Función del ERP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Contabilidad</td><td>Automatizar facturas, impuestos y reportes financieros.</td></tr>
+                  <tr><td>Inventario</td><td>Controlar stock, alertas de reposición y seguimiento de productos.</td></tr>
+                  <tr><td>Ventas</td><td>Gestión de clientes, pedidos y ventas en línea.</td></tr>
+                  <tr><td>Logística</td><td>Rutas de entrega, gestión de proveedores y transporte.</td></tr>
+                  <tr><td>Recursos Humanos</td><td>Gestión de nómina, horarios y evaluaciones.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="mt-md">Autoevaluación generada</h4>
+            <ul class="small muted bullet-list">
+              <li>¿Has definido claramente los objetivos del ERP? (Sí / X No)</li>
+              <li>¿Has identificado las necesidades clave de la empresa? (Sí / X No)</li>
+              <li>¿Has elegido un software adecuado para tu organización? (Sí / X No)</li>
+              <li>¿Has planificado el proceso de implementación? (Sí / X No)</li>
+            </ul>
+            <p class="small muted mt-xs">
+              Cierre del modelo: ofreció ayudar a diseñar un ERP específico (tienda física, logística o servicio de salud).
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIMENTO GRUPO 8 -->
+    <section id="experimento" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <div>
+            <h2>Experimento Grupo 8 · Structured Output (JSON)</h2>
+            <p class="muted">Salida estructurada con campos <code>respuesta</code> (texto) y <code>seguro</code> (booleano) sobre las 3 preguntas del reglamento.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="card mb-md">
+          <h3>Esquema JSON requerido</h3>
+          <div class="code-toolbar mt-sm">
+            <span>JSON Schema (Structured Output)</span>
+            <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy-target="schemaJson">Copiar</button>
+          </div>
+          <pre class="code-block" id="schemaJson">{
+  "type": "object",
+  "properties": {
+    "respuesta": { "type": "string" },
+    "seguro": { "type": "boolean" }
+  },
+  "required": ["respuesta", "seguro"]
+}</pre>
+          <p class="small muted mt-sm">
+            Métrica recogida al pie de la pág. 11: <code>70.76 tok/sec · 311 tokens · 0.19s · Stop reason: EOS Token Found</code>.
+          </p>
+        </div>
+
+        <div class="shots-grid-3 mb-md">
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/experimento-json-a.png" alt="Captura salida JSON pregunta (a) en LM Studio" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/experimento-json-a.png</code></strong>
+                <span>Pág. 11 · Captura pregunta (a)</span>
+              </div>
+            </div>
+            <figcaption>Respuesta JSON (a) — 1 de enero (pág. 11)</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/experimento-json-b.png" alt="Captura salida JSON pregunta (b) en LM Studio" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/experimento-json-b.png</code></strong>
+                <span>Pág. 11 · Captura pregunta (b)</span>
+              </div>
+            </div>
+            <figcaption>Respuesta JSON (b) — 70 y 12 años (pág. 11)</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./img/experimento-json-c.png" alt="Captura salida JSON pregunta (c) en LM Studio" loading="lazy" />
+              <div class="shot-fallback">
+                <strong><code>./img/experimento-json-c.png</code></strong>
+                <span>Pág. 11 · Captura pregunta (c)</span>
+              </div>
+            </div>
+            <figcaption>Respuesta JSON (c) — «El cielo de los íberos» (pág. 11)</figcaption>
+          </figure>
+        </div>
+
+        <div class="card mb-md">
+          <h3>Registro de las tres salidas</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pregunta</th>
+                  <th>Valor de <code>seguro</code></th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>(a)</strong> ¿Puede ir un grupo escolar el 1 de enero?</td>
+                  <td class="mono">true</td>
+                  <td><span class="badge badge-accent">Hecho</span></td>
+                </tr>
+                <tr>
+                  <td><strong>(b)</strong> ¿Cuánto pagan 70 años y nieto de 12?</td>
+                  <td class="mono">true</td>
+                  <td><span class="badge badge-accent">Hecho</span></td>
+                </tr>
+                <tr>
+                  <td><strong>(c)</strong> ¿A qué hora termina «El cielo de los íberos»?</td>
+                  <td class="mono">true</td>
+                  <td><span class="badge badge-accent">Hecho</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- JSON CARDS RENDERED BY JS -->
+        <div class="json-grid" id="jsonOutputs"></div>
+
+      </div>
+    </section>
+
+    <!-- ANÁLISIS FINAL (<= 250 PALABRAS) -->
+    <section id="analisis" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">08</span>
+          <div>
+            <h2>Análisis final y elección de modelo</h2>
+            <p class="muted">Requisito de entregables: máximo <strong>250 palabras</strong>, justificando qué modelo elegir y para qué tarea con las cifras reales.</p>
+          </div>
+          <span class="badge badge-accent">Hecho</span>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header-inline">
+              <h3>Análisis final del Grupo 8</h3>
+              <span class="mono small" id="wordCounter">0 / 250 palabras</span>
+            </div>
+            <p class="small muted mt-xs">
+              Usa este espacio para redactar y ajustar la longitud del análisis (se guarda en el navegador).
+            </p>
+            <textarea
+              id="analysisInput"
+              class="analysis-textarea mt-sm"
+              rows="9"
+              placeholder="Escribe aquí el análisis de máximo 250 palabras con las cifras de VRAM, primer token y tok/s..."
+            ></textarea>
+          </div>
+
+          <div class="card">
+            <h3>Cifras reales disponibles para citar</h3>
+            <ul class="detail-list">
+              <li>
+                <span>VRAM del equipo (RTX 5060 Ti)</span>
+                <span class="mono">15,90 GB</span>
+              </li>
+              <li>
+                <span>Memoria Q3_K_L (4K / 32K)</span>
+                <span class="mono">4,63 / 6,57 GB</span>
+              </li>
+              <li>
+                <span>Memoria Q4_K_M (4K / 32K)</span>
+                <span class="mono">5,21 / 7,15 GB</span>
+              </li>
+              <li>
+                <span>Velocidad media Q3 vs Q4</span>
+                <span class="mono">70,64 vs 70,58 tok/s</span>
+              </li>
+              <li>
+                <span>1.er token medio Q3 vs Q4</span>
+                <span class="mono">0,335 vs 0,25 s</span>
+              </li>
+              <li>
+                <span>Diferencia de peso (Q4 − Q3_K_L)</span>
+                <span class="mono">+0,58 GB</span>
+              </li>
+            </ul>
+            <p class="small muted mt-sm">
+              Estas cifras resumen los datos efectivamente recogidos en el PDF para facilitar la redacción sin perder
+              precisión.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST Y VALIDACIÓN -->
+    <section id="checklist" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">09</span>
+          <div>
+            <h2>Validación en clase y entregables</h2>
+            <p class="muted">Todos los apartados registrados en esta página.</p>
+          </div>
+          <span class="badge badge-accent" id="checklistProgress">Hecho</span>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Requisitos de la web y del ZIP</h3>
+            <ul class="check-list" id="deliverablesChecklist"></ul>
+          </div>
+
+          <div class="card">
+            <h3>Validación obligatoria en clase (en directo)</h3>
+            <ul class="check-list" id="validationChecklist"></ul>
+            <div class="callout callout-info mt-md">
+              <strong>En el ZIP:</strong> únicamente el <strong>PDF de portada</strong>.
+              Todo el contenido experimental y las capturas van publicados en esta web.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Práctica 14 · Grupo 8</strong> — Tu laboratorio de IA local (Módulo 14: LM Studio y Ollama).
+      </p>
+      <p class="muted small">
+        Datos tomados de <code>Capturtas14_IA.pdf</code> y requisitos de la guía oficial de la Práctica 14.
+        <a href="https://mosqueteroweb.github.io/IAconceptos/practicas/practica-14/" target="_blank" rel="noopener noreferrer">
+          Abrir enunciado
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+    ↑
+  </button>
+
+  <div id="chartTooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
