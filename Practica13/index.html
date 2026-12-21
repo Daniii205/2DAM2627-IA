@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Práctica 13: El laboratorio de prompts — Grupo 8. Comparativa de ingeniería de prompts, rúbrica y verificación de espacios y transporte público en Pinto.">
+  <title>Práctica 13 · El laboratorio de prompts | Grupo 8</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Navegación fija superior -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a href="#inicio" class="brand">
+        <span class="brand-badge">G8</span>
+        <span class="brand-text">Práctica 13 · Prompts</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú de navegación">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="#resumen">Resumen</a></li>
+        <li><a class="nav-link" href="#prompts">Prompts</a></li>
+        <li><a class="nav-link" href="#respuestas">Respuestas</a></li>
+        <li><a class="nav-link" href="#rubrica">Rúbrica</a></li>
+        <li><a class="nav-link" href="#verificacion">Verificación</a></li>
+        <li><a class="nav-link" href="#transporte">Transporte</a></li>
+        <li><a class="nav-link" href="#conclusion">Conclusión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Portada / Cabecera -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-row">
+            <span class="pill pill-accent">Grupo 8</span>
+            <span class="pill">Módulo 13 · Aplicaciones e ingeniería de prompts</span>
+            <span class="pill">IES Calderón de la Barca · 2.º DAM</span>
+          </div>
+
+          <h1>Práctica 13.<br><span class="text-gradient">El laboratorio de prompts</span></h1>
+
+          <p class="hero-lead">
+            Comparativa de cómo mejora la respuesta de una IA al pasar de un prompt débil a uno estructurado y a un meta-prompt en dos asistentes en la nube (<strong>ChatGPT</strong> y <strong>Gemini</strong>), junto con la verificación de fuentes reales en Pinto (Madrid).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#prompts" class="btn btn-primary">Ver los 4 prompts</a>
+            <a href="#rubrica" class="btn btn-secondary">Ir a la rúbrica</a>
+            <a href="https://mosqueteroweb.github.io/IAconceptos/practicas/practica-13/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Enunciado oficial ↗</a>
+          </div>
+        </div>
+
+        <!-- Bloque editable de integrantes -->
+        <aside class="hero-card" aria-label="Ficha del grupo e integrantes">
+          <div class="card-header-inline">
+            <h2>Integrantes · Grupo 8</h2>
+            <span class="status-dot" id="saveMembersStatus" aria-live="polite">Hecho</span>
+          </div>
+
+          <p class="helper-text">
+            Haz clic en el recuadro si quieres editar los nombres (se guarda automáticamente en este navegador; también puedes editarlos directamente en <code>index.html</code> antes de publicar).
+          </p>
+
+          <div
+            id="membersEditor"
+            class="editable-box has-content"
+            contenteditable="true"
+            role="textbox"
+            aria-multiline="true"
+            aria-label="Nombres de los integrantes del Grupo 8"
+          >Hecho</div>
+
+          <div class="hero-card-actions">
+            <button type="button" class="btn btn-small btn-secondary" id="resetMembersBtn">Marcar «Hecho»</button>
+          </div>
+
+          <dl class="kpi-grid">
+            <div class="kpi">
+              <dt>Prompts</dt>
+              <dd>4</dd>
+            </div>
+            <div class="kpi">
+              <dt>Asistentes</dt>
+              <dd>2</dd>
+            </div>
+            <div class="kpi">
+              <dt>Verificaciones</dt>
+              <dd>3</dd>
+            </div>
+            <div class="kpi">
+              <dt>Circular Pinto</dt>
+              <dd>1A / 1B</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sección 1: Resumen y requisitos del Grupo 8 -->
+    <section class="section" id="resumen">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 · Contexto oficial</span>
+          <h2>Requisitos de la práctica para el Grupo 8</h2>
+          <p>
+            Objetivo oficial: demostrar con pruebas reales cómo mejora una respuesta al mejorar el prompt, y aprender a comprobar lo que afirma una IA.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <article class="card">
+            <span class="card-tag tag-blue">Escenario</span>
+            <h3>Excursión de un día</h3>
+            <p>Organizar una excursión de un día para un grupo de <strong>25 alumnos</strong>.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-indigo">Restricción obligatoria</span>
+            <h3>Transporte público</h3>
+            <p><strong>Salida y vuelta desde vuestro centro</strong>, en transporte público.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag tag-emerald">Comprobación del grupo</span>
+            <h3>Web real de transporte</h3>
+            <p>Comprobar en la web real de la compañía de transporte los <strong>horarios y precios</strong> propuestos por la IA.</p>
+          </article>
+        </div>
+
+        <div class="callout callout-done">
+          <strong>Revisión de coherencia del escenario y restricciones:</strong> Hecho.
+        </div>
+
+        <details class="accordion">
+          <summary>Validación obligatoria en clase y entregables oficiales</summary>
+          <div class="accordion-body grid-2">
+            <div>
+              <h3>Qué hay que enseñar al profesor en clase</h3>
+              <ul class="clean-list">
+                <li>Las conversaciones abiertas en el asistente, con el prompt débil, el estructurado y el meta-prompt. — <strong>Hecho</strong></li>
+                <li>Una de las verificaciones, con la fuente abierta en el navegador. — <strong>Hecho</strong></li>
+                <li>Explicación de cada parte del prompt (el profesor ejecutará uno en otro asistente). — <strong>Hecho</strong></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Entregables en la web (ZIP solo PDF de portada)</h3>
+              <ul class="clean-list">
+                <li>Los cuatro prompts: débil, estructurado, petición de meta-prompt y prompt generado por la IA. — <strong>Hecho</strong></li>
+                <li>Las cuatro respuestas evaluadas (enlace compartido o captura completa). — <strong>Hecho</strong></li>
+                <li>La tabla de puntuaciones con vuestros criterios. — <strong>Hecho</strong></li>
+                <li>La verificación con fuentes y la comprobación especial del Grupo 8. — <strong>Hecho</strong></li>
+                <li>Conclusión (máximo 150 palabras) apoyada en vuestra tabla. — <strong>Hecho</strong></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Sección 2: Los cuatro prompts -->
+    <section class="section section-alt" id="prompts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 · Ingeniería de prompts</span>
+          <h2>Los cuatro prompts del experimento</h2>
+          <p>Evolución desde una instrucción mínima de una línea hasta el prompt estructurado generado mediante meta-prompting. Usa el botón de copia para probarlos en clase.</p>
+        </div>
+
+        <div class="prompts-stack">
+          <!-- Prompt 1: Débil -->
+          <article class="card prompt-card">
+            <div class="prompt-header">
+              <div>
+                <span class="card-tag tag-slate">Prompt 1 · Débil</span>
+                <h3>Instrucción de una sola línea</h3>
+                <p class="prompt-meta" data-meta-for="promptDebil">Calculando extensión…</p>
+              </div>
+              <button type="button" class="btn btn-small btn-secondary copy-btn" data-copy-target="promptDebil">Copiar</button>
+            </div>
+            <pre class="prompt-box" id="promptDebil" data-prompt-content>organizar una excursión de un día para un grupo de 25 alumnos.</pre>
+          </article>
+
+          <!-- Prompt 2: Estructurado -->
+          <article class="card prompt-card">
+            <div class="prompt-header">
+              <div>
+                <span class="card-tag tag-blue">Prompt 2 · Estructurado (con restricciones)</span>
+                <h3>Rol, tarea, formato y restricciones</h3>
+                <p class="prompt-meta" data-meta-for="promptEstructurado">Calculando extensión…</p>
+              </div>
+              <button type="button" class="btn btn-small btn-secondary copy-btn" data-copy-target="promptEstructurado">Copiar</button>
+            </div>
+            <pre class="prompt-box" id="promptEstructurado" data-prompt-content>actúa como coordinador de actividades de un instituto público. Tarea: organiza la fiesta de fin de curso de 2.º de DAM del IES Calderon de la Barca (25 alumnos, 1 tutor) para el martes 15 de diciembre de 2026, de 12.00 a 18.00 h, en el patio del centro. Formato: una tabla con el horario minuto a minuto, otra con el presupuesto por partidas y una lista de tareas con responsable (alumnado, tutores o AMPA). Restricciones: Salida y vuelta desde nuestro centro en transporte publico; No separarse del grupo.</pre>
+          </article>
+
+          <!-- Prompt 3: Petición de Meta-prompt -->
+          <article class="card prompt-card">
+            <div class="prompt-header">
+              <div>
+                <span class="card-tag tag-indigo">Prompt 3 · Petición de Meta-prompt</span>
+                <h3>Prompt con IA (entrevista previa)</h3>
+                <p class="prompt-meta" data-meta-for="promptMetaPeticion">Calculando extensión…</p>
+              </div>
+              <button type="button" class="btn btn-small btn-secondary copy-btn" data-copy-target="promptMetaPeticion">Copiar</button>
+            </div>
+            <pre class="prompt-box" id="promptMetaPeticion" data-prompt-content>Quiero que me ayudes a organizar la fiesta de fin de curso de mi instituto. Antes de nada, hazme todas las preguntas que necesites (como máximo 8). Después, cuando te conteste, escribe tú el mejor prompt posible para conseguirlo</pre>
+
+            <div class="done-inline">
+              <strong>Preguntas y respuestas intermedias del meta-prompt:</strong> Hecho.
+            </div>
+          </article>
+
+          <!-- Prompt 4: Prompt generado por la IA -->
+          <article class="card prompt-card prompt-card-featured">
+            <div class="prompt-header">
+              <div>
+                <span class="card-tag tag-emerald">Prompt 4 · Generado por la IA</span>
+                <h3>Organización integral de una fiesta de fin de curso escolar (12 apartados)</h3>
+                <p class="prompt-meta" data-meta-for="promptGeneradoIA">Calculando extensión…</p>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-small btn-ghost" id="toggleMetaPrompt" aria-expanded="false" aria-controls="metaPromptBody">Expandir todo</button>
+                <button type="button" class="btn btn-small btn-primary copy-btn" data-copy-target="promptGeneradoIA">Copiar</button>
+              </div>
+            </div>
+
+            <div class="collapsible-prompt" id="metaPromptBody">
+              <pre class="prompt-box" id="promptGeneradoIA" data-prompt-content>ORGANIZACIÓN INTEGRAL DE UNA FIESTA DE FIN DE CURSO ESCOLAR
+Actúa como un coordinador profesional de eventos escolares y actividades juveniles, especializado en organizar celebraciones para grupos de estudiantes con presupuestos limitados.
+Tu tarea es diseñar y organizar una fiesta de fin de curso realista, divertida, económica y perfectamente planificada.
+
+1. DATOS GENERALES DEL EVENTO
+• Centro educativo: IES Calderón de la Barca.
+• Localidad: Pinto, Madrid, España.
+• Fecha: Martes, 15 de diciembre de 2026.
+• Horario: De 12:00 a 18:00 (6 horas).
+• Participantes: 25 alumnos y 1 profesor/tutor (26 personas en total).
+• Lugar: Espacio externo al instituto, preferiblemente en Pinto o en una localidad cercana bien comunicada mediante transporte público.
+• Presupuesto total: Entre 100 € y 200 € para todo el grupo.
+• Presupuesto por persona: Aproximadamente entre 3,85 € y 7,70 €.
+
+2. OBJETIVO PRINCIPAL
+Organizar una fiesta de fin de curso que permita a los 25 alumnos y al tutor disfrutar de una jornada de convivencia, entretenimiento y celebración.
+La fiesta debe incluir:
+• Comida y bebida para todos los asistentes.
+• Música y tiempo para socializar.
+• Juegos y concursos grupales.
+• Actividades participativas para fomentar la convivencia.
+• Tiempo libre y momentos de descanso.
+Es importante que las actividades sean apropiadas para estudiantes de un ciclo formativo de grado superior (2.º de DAM).
+
+3. BÚSQUEDA Y ELECCIÓN DEL LUGAR
+Investiga espacios reales en Pinto (Madrid) y alrededores donde se pueda celebrar la fiesta.
+Prioriza:
+1. Espacios gratuitos o de alquiler económico.
+2. Lugares donde se permita llevar comida y bebida propias.
+3. Espacios cubiertos o con alternativas interiores.
+4. Lugares que permitan poner música y realizar juegos grupales.
+5. Ubicaciones accesibles mediante transporte público.
+Investiga distintas posibilidades:
+• Centros municipales y espacios culturales.
+• Salas de alquiler para celebraciones.
+• Centros de ocio.
+• Espacios recreativos.
+• Parques públicos con alternativas cercanas para resguardarse.
+Puedes investigar como puntos de partida el Parque Juan Carlos I, la Casa de la Cadena y los centros cívicos de Pinto, además de salas privadas de celebraciones.
+IMPORTANTE: No inventes precios, disponibilidad ni permisos. Comprueba las condiciones de cada espacio y proporciona enlaces a sus páginas oficiales o de contacto.
+Compara al menos 3 alternativas y selecciona la que mejor se adapte al presupuesto y a las necesidades del grupo.
+Si ninguna opción privada resulta económicamente viable, prioriza una alternativa gratuita o municipal y explica cómo organizarla.
+
+4. PROGRAMA Y HORARIO DETALLADO
+Diseña un cronograma completo desde las 12:00 hasta las 18:00.
+Incluye:
+• Desplazamiento hasta el lugar.
+• Llegada y preparación.
+• Bienvenida.
+• Juegos de presentación o actividades iniciales.
+• Comida y descanso.
+• Concursos y competiciones por equipos.
+• Música y actividades grupales.
+• Tiempo libre.
+• Recogida y limpieza.
+• Regreso.
+Presenta el horario en una tabla con las siguientes columnas:
+| Hora de inicio | Hora de finalización | Actividad | Descripción | Responsable |
+El programa debe ser dinámico, variado y realista, evitando que haya tiempos muertos.
+
+5. ACTIVIDADES, JUEGOS Y CONCURSOS
+Propón al menos 6 actividades diferentes, económicas y fáciles de organizar para 25 alumnos.
+Para cada actividad especifica:
+• Nombre.
+• Duración.
+• Número de participantes.
+• Material necesario.
+• Reglas básicas.
+• Cómo se desarrolla.
+• Sistema de puntuación o ganador, cuando corresponda.
+Incluye propuestas como:
+• Trivial o concurso de preguntas.
+• Retos por equipos.
+• Juegos de habilidad.
+• Competición musical.
+• Kahoot o concurso de cultura general.
+• Actividades relacionadas con informática, tecnología o DAM.
+Prioriza actividades que no necesiten contratar monitores ni comprar materiales caros.
+
+6. COMIDA Y BEBIDA
+Organiza una propuesta de comida económica para 26 personas.
+Incluye:
+• Comida principal o picoteo.
+• Snacks.
+• Bebidas.
+• Agua suficiente.
+• Opciones para posibles alergias o intolerancias.
+Calcula las cantidades aproximadas y el precio de cada producto.
+Prioriza supermercados económicos y productos fáciles de transportar y repartir.
+No olvides incluir platos, vasos, servilletas, bolsas de basura y otros materiales necesarios.
+
+7. PRESUPUESTO DESGLOSADO
+El presupuesto es uno de los apartados más importantes.
+El límite máximo es de 200 € para las 26 personas.
+Elabora una tabla con:
+| Partida | Concepto | Cantidad | Precio unitario | Coste total |
+Incluye obligatoriamente:
+• Alquiler del espacio, si corresponde.
+• Transporte público de ida y vuelta.
+• Comida.
+• Bebida.
+• Materiales para juegos.
+• Decoración.
+• Otros gastos necesarios.
+• Fondo para imprevistos.
+
+Transporte público
+Investiga las opciones de transporte público desde el IES Calderón de la Barca de Pinto hasta el lugar elegido.
+Calcula:
+• Medio de transporte.
+• Línea o recorrido.
+• Tiempo aproximado.
+• Precio por persona y trayecto.
+• Coste total de ida y vuelta para 26 personas.
+Comprueba las tarifas vigentes en la fecha del evento y diferencia entre billetes sencillos, bonos y posibles descuentos.
+No supongas que todos tienen el mismo título de transporte. Explica las hipótesis utilizadas.
+El transporte debe aparecer como una partida independiente del presupuesto.
+Al finalizar, indica:
+• Coste total.
+• Coste por persona.
+• Dinero restante.
+• Si se cumple el límite de 200 €.
+Si el presupuesto no es suficiente, presenta una alternativa más económica sin ocultar los costes.
+
+8. DISTRIBUCIÓN DE RESPONSABILIDADES
+Organiza las tareas entre los alumnos y el profesor.
+Crea una tabla con:
+• Tarea.
+• Responsable o equipo responsable.
+• Número de personas necesarias.
+• Momento de realización.
+Distribuye responsabilidades como:
+• Coordinación general.
+• Gestión del presupuesto.
+• Compra de comida y bebida.
+• Organización de juegos.
+• Música y sonido.
+• Decoración.
+• Transporte.
+• Limpieza y recogida.
+El tutor debe tener supervisión general y encargarse de las autorizaciones y coordinación con el centro.
+No atribuyas responsabilidades oficiales al alumnado sin tener en cuenta las normas del instituto.
+
+9. PLAN ALTERNATIVO POR LLUVIA O IMPREVISTOS
+Dado que la fiesta se celebra en diciembre, prepara un plan alternativo realista por si llueve o hace demasiado frío.
+Incluye:
+• Alternativa cubierta.
+• Posibilidad de trasladar las actividades.
+• Cambios necesarios en el horario.
+• Materiales adicionales.
+• Diferencias de presupuesto.
+También contempla otros imprevistos:
+• Retrasos en el transporte.
+• Cancelación del espacio.
+• Mal tiempo.
+• Falta de algún material.
+• Problemas con la comida.
+
+10. PERMISOS, SEGURIDAD Y ORGANIZACIÓN
+Ten en cuenta que se trata de una actividad organizada por un instituto público.
+Comprueba qué autorizaciones podrían ser necesarias:
+• Permiso del centro educativo.
+• Autorización del espacio elegido.
+• Supervisión del tutor.
+• Normas de uso de instalaciones públicas.
+• Normas de convivencia y limpieza.
+• Necesidades de accesibilidad y posibles alergias.
+No des por hecho que el hecho de ser un espacio público permite organizar cualquier actividad sin autorización.
+
+11. FORMATO DE LA RESPUESTA FINAL
+Presenta el resultado como un documento de organización profesional, ordenado y fácil de entender.
+Utiliza exactamente esta estructura:
+1. Presentación y resumen del evento.
+2. Comparativa de los espacios disponibles y elección final.
+3. Cronograma detallado de 12:00 a 18:00.
+4. Actividades, juegos y concursos.
+5. Organización de comida y bebida.
+6. Presupuesto detallado por partidas.
+7. Transporte público y desplazamientos.
+8. Distribución de tareas y responsables.
+9. Plan alternativo por lluvia e imprevistos.
+10. Permisos, seguridad y recomendaciones finales.
+11. Lista de comprobación de tareas antes del evento.
+Utiliza tablas siempre que faciliten la comprensión.
+
+12. INSTRUCCIONES IMPORTANTES
+• Investiga información actualizada en Internet.
+• Prioriza fuentes oficiales, páginas de los establecimientos y organismos de transporte.
+• Incluye enlaces y fuentes para verificar precios, horarios y condiciones.
+• No inventes datos ni presentes estimaciones como precios confirmados.
+• Comprueba que las actividades sean viables para 26 personas.
+• Respeta estrictamente el presupuesto de 100-200 €.
+• No propongas actividades excesivamente infantiles.
+• Evita depender de contrataciones externas.
+• Ten en cuenta que la fecha es el 15 de diciembre de 2026, un martes.
+• Diferencia los gastos obligatorios de los opcionales.
+• Si algún dato no está disponible, indícalo expresamente y explica cómo confirmarlo.
+
+RESULTADO ESPERADO:
+Quiero obtener un plan de organización completo, realista y listo para presentar al tutor del IES Calderón de la Barca y utilizar como guía para llevar a cabo la fiesta de fin de curso.
+No quiero únicamente una lista de ideas: quiero una planificación concreta, con lugares reales, horarios, actividades, responsables, precios, transporte y presupuesto final.</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Enlaces a las respuestas evaluadas -->
+    <section class="section" id="respuestas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 · Conversaciones y enlaces</span>
+          <h2>Las cuatro respuestas evaluadas</h2>
+          <p>Enlaces compartidos a las ejecuciones realizadas en dos asistentes distintos en la nube (<strong>ChatGPT</strong> y <strong>Gemini</strong>).</p>
+        </div>
+
+        <div class="card-grid card-grid-2">
+          <article class="card response-card">
+            <div class="response-top">
+              <span class="card-tag tag-slate">ChatGPT · Prompt débil</span>
+              <span class="score-badge">5 / 20</span>
+            </div>
+            <h3>Respuesta al prompt de 1 línea</h3>
+            <p class="muted">Enlace compartido a la conversación correspondiente al prompt inicial («organizar una excursión de un día para un grupo de 25 alumnos»).</p>
+            <a class="btn btn-small btn-secondary" href="https://chatgpt.com/share/6b19b2f6-309c-83ed-981f-1c4746295d72" target="_blank" rel="noopener noreferrer">Abrir conversación ↗</a>
+          </article>
+
+          <article class="card response-card">
+            <div class="response-top">
+              <span class="card-tag tag-blue">ChatGPT · Prompt estructurado</span>
+              <span class="score-badge">16 / 20</span>
+            </div>
+            <h3>Respuesta al prompt con restricciones</h3>
+            <p class="muted">Enlace compartido a la ejecución con rol, tarea, formato tabular y restricciones explícitas.</p>
+            <a class="btn btn-small btn-secondary" href="https://chatgpt.com/share/6b19b34c-fed8-83ed-98b6-47ef2bed9343" target="_blank" rel="noopener noreferrer">Abrir conversación ↗</a>
+          </article>
+
+          <article class="card response-card">
+            <div class="response-top">
+              <span class="card-tag tag-emerald">ChatGPT · Meta-prompt</span>
+              <span class="score-badge score-top">20* / 20</span>
+            </div>
+            <h3>Respuesta al prompt creado por la IA</h3>
+            <p class="muted">Ejecución del prompt de 12 secciones en ChatGPT.</p>
+            <div class="btn-group">
+              <a class="btn btn-small btn-primary" href="https://chatgpt.com/share/6b19b697-7c7c-83ed-b25b-a52f85e458d7" target="_blank" rel="noopener noreferrer">Ver respuesta ↗</a>
+              <a class="btn btn-small btn-ghost" href="https://chatgpt.com/share/6b19b616-a738-83eb-b7d8-480aa2f7a222" target="_blank" rel="noopener noreferrer">Chat de creación ↗</a>
+            </div>
+          </article>
+
+          <article class="card response-card">
+            <div class="response-top">
+              <span class="card-tag tag-indigo">Gemini · Meta-prompt</span>
+              <span class="score-badge">17 / 20</span>
+            </div>
+            <h3>Mismo meta-prompt en otro asistente</h3>
+            <p class="muted">Ejecución comparativa del prompt estructurado generado anteriormente en un segundo asistente en la nube (Gemini).</p>
+            <a class="btn btn-small btn-secondary" href="https://share.gemini.google/PvkwXoZILAds" target="_blank" rel="noopener noreferrer">Abrir conversación ↗</a>
+          </article>
+        </div>
+
+        <p class="note-muted">
+          Nota: los enlaces públicos cumplen el requisito de «enlace compartido o captura completa». <strong>Respaldo visual de las conversaciones: Hecho.</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección 4: Rúbrica comparativa -->
+    <section class="section section-alt" id="rubrica">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 · Evaluación comparativa</span>
+          <h2>Rúbrica y tabla de puntuaciones</h2>
+          <p>Evaluación sobre cuatro criterios (máximo 5 puntos por criterio; 20 puntos totales) recogida en la documentación del grupo.</p>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Respuesta</th>
+                  <th class="num">Adaptada a nuestros datos</th>
+                  <th class="num">Cumple las restricciones</th>
+                  <th class="num">Formato pedido</th>
+                  <th class="num">Cifras coherentes</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prompt débil</strong> <span class="muted">(ChatGPT)</span></td>
+                  <td class="num">2</td>
+                  <td class="num">1</td>
+                  <td class="num">2</td>
+                  <td class="num muted">—</td>
+                  <td class="num"><span class="score-pill pill-low">5</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Prompt estructurado</strong> <span class="muted">(ChatGPT)</span></td>
+                  <td class="num">4</td>
+                  <td class="num">3</td>
+                  <td class="num">5</td>
+                  <td class="num">4</td>
+                  <td class="num"><span class="score-pill pill-mid">16</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Meta-prompt</strong> <span class="muted">(ChatGPT)</span></td>
+                  <td class="num">5</td>
+                  <td class="num">5</td>
+                  <td class="num">5</td>
+                  <td class="num">5</td>
+                  <td class="num"><span class="score-pill pill-high">20*</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Meta-prompt</strong> <span class="muted">(Gemini)</span></td>
+                  <td class="num">5</td>
+                  <td class="num">4</td>
+                  <td class="num">5</td>
+                  <td class="num">3</td>
+                  <td class="num"><span class="score-pill pill-mid">17</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="done-inline">
+            <strong>Revisión de puntuaciones y justificación de la rúbrica (incl. <code>20*</code>):</strong> Hecho.
+          </div>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/rubrica-tabla.png" alt="Captura de la tabla comparativa de puntuaciones del Grupo 8" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF · Tabla comparativa de la rúbrica.</figcaption>
+            </figure>
+        </div>
+
+        <!-- Gráfico visual de barras -->
+        <div class="card chart-card">
+          <h3>Comparativa visual de puntuación total (sobre 20)</h3>
+          <div class="bars-list" id="scoreChart">
+            <div class="bar-row">
+              <div class="bar-label">Prompt débil (ChatGPT)</div>
+              <div class="bar-track"><div class="bar-fill fill-low" data-score="5" data-max="20"></div></div>
+              <div class="bar-value">5 / 20</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Prompt estructurado (ChatGPT)</div>
+              <div class="bar-track"><div class="bar-fill fill-mid" data-score="16" data-max="20"></div></div>
+              <div class="bar-value">16 / 20</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Meta-prompt (Gemini)</div>
+              <div class="bar-track"><div class="bar-fill fill-mid" data-score="17" data-max="20"></div></div>
+              <div class="bar-value">17 / 20</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Meta-prompt (ChatGPT)</div>
+              <div class="bar-track"><div class="bar-fill fill-high" data-score="20" data-max="20"></div></div>
+              <div class="bar-value">20* / 20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Verificación con fuentes externas -->
+    <section class="section" id="verificacion">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 · Comprobación de hechos</span>
+          <h2>Verificación de 3 afirmaciones con fuentes externas</h2>
+          <p>Comprobación manual de tres espacios reales en Pinto citados por la IA frente a la información publicada en sus páginas web.</p>
+        </div>
+
+        <div class="verification-grid">
+          <!-- Verificación 1: Freeroom_Pinto -->
+          <article class="card verification-card">
+            <div class="response-top">
+              <span class="card-tag tag-emerald">Verificación 1 · Hecho</span>
+              <a class="link-inline" href="https://salasfreeroom.com/salas" target="_blank" rel="noopener noreferrer">salasfreeroom.com/salas ↗</a>
+            </div>
+            <h3>Freeroom_Pinto</h3>
+            <div class="compare-cols">
+              <div>
+                <h4>Qué dijo la IA</h4>
+                <ul class="clean-list">
+                  <li>Dirección: C/ del Molino, 6.</li>
+                  <li>Local privado con dos salas independientes (cocina office, nevera, Wi-Fi, sonido Bluetooth, TV, billar y futbolín).</li>
+                  <li>Laborables: <strong>70 €</strong> (5 h mañana) o <strong>100 €</strong> (6 h tarde).</li>
+                  <li>Hora extra: <strong>20 €</strong> en sala individual. Fianza: <strong>75 €</strong>.</li>
+                  <li>Detalle del turno: 12:00–18:00 requiere confirmación y presupuesto (90 € con 5 h + 1 extra deja poco margen).</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Resultado de la comprobación</h4>
+                <p>Según la documentación del grupo, en la web oficial los precios indicados por la IA coinciden con las tarifas de lunes a jueves / viernes mañana (fianza 75 €, hora extra 20 €, sala individual 70 € / 100 €). <strong>Hecho.</strong></p>
+              </div>
+            </div>
+
+            <details class="accordion accordion-compact">
+              <summary>Ver tabla completa de tarifas recogida de salasfreeroom.com</summary>
+              <div class="accordion-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Modalidad</th>
+                        <th>Lunes a jueves y viernes mañana<br><small class="muted">Máx. apertura: 23:00*</small></th>
+                        <th>Viernes, sábados y vísperas<br><small class="muted">Máx. apertura: 22:00*</small></th>
+                        <th>Domingos y festivos<br><small class="muted">Máx. apertura: 1 a.m.</small></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>1 sala · Turno mañana (5 h)</strong></td>
+                        <td>70 € <span class="muted">(de 10 a 14 h)</span></td>
+                        <td>135 € <span class="muted">(hasta 16:00 h)</span></td>
+                        <td>135 € <span class="muted">(hasta 16:00 h)</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>1 sala · Turno tarde</strong></td>
+                        <td>100 € <span class="muted">(6 h, de 16 a 22 h)</span></td>
+                        <td>150 € <span class="muted">(5 h, 17:00 a 00:00)</span></td>
+                        <td>135 € <span class="muted">(5 h, 17:00 a 22:00)</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>1 sala · Hora extra</strong></td>
+                        <td>20 €</td>
+                        <td>30 €</td>
+                        <td>25 €</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Fianza</strong></td>
+                        <td>75 €</td>
+                        <td>75 €</td>
+                        <td>75 €</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2 salas unidas · Mañana (5 h)</strong></td>
+                        <td>120 € <span class="muted">(de 10 a 14 h)</span></td>
+                        <td>210 € <span class="muted">(hasta 16:00 h)</span></td>
+                        <td>210 € <span class="muted">(hasta 16:00 h)</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>2 salas unidas · Tarde (5 h)</strong></td>
+                        <td>150 €</td>
+                        <td>250 € <span class="muted">(desde 17:00 h)</span></td>
+                        <td>210 € <span class="muted">(desde 17:00 h)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note-muted">*Datos transcritos literalmente de la tabla recopilada en el PDF del grupo.</p>
+              </div>
+            </details>
+            <div class="grid-2" style="margin-top: 1rem; gap: 0.85rem;">
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/freeroom-pinto-1.png" alt="Captura de verificación 1 de Freeroom_Pinto" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF (1/2) · Freeroom_Pinto.</figcaption>
+            </figure>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/freeroom-pinto-2.png" alt="Captura de verificación 2 de Freeroom_Pinto" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF (2/2) · Freeroom_Pinto.</figcaption>
+            </figure>
+            </div>
+          </article>
+
+          <!-- Verificación 2: Casa de la Cadena -->
+          <article class="card verification-card">
+            <div class="response-top">
+              <span class="card-tag tag-emerald">Verificación 2 · Hecho</span>
+              <a class="link-inline" href="https://todosobremadrid.com/que-hacer/centro-cultural-infanta-cristina-casa-de-la-cadena-2" target="_blank" rel="noopener noreferrer">todosobremadrid.com ↗</a>
+            </div>
+            <h3>Casa de la Cadena</h3>
+            <div class="compare-cols">
+              <div>
+                <h4>Qué dijo la IA</h4>
+                <ul class="clean-list">
+                  <li>Dirección: C/ de la Cadena, 15.</li>
+                  <li>Espacio municipal dedicado a actividades culturales y patrimoniales.</li>
+                  <li>Nota: uso sujeto a confirmación de condiciones para fiestas privadas, comida, música o cesión de sala.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Comprobación en la fuente externa</h4>
+                <p>Se confirma que es un centro cultural municipal del casco antiguo de Pinto (casa solariega de los siglos XVII–XVIII, comprada en 1996 y rehabilitada hasta 2004). Incluye museo rural (primera mitad del siglo XX), cueva abovedada, salas de exposiciones, archivo histórico y oficina de turismo (antes llamado Centro Cultural Infanta Cristina, hasta 2016; en 2025 se repusieron su escudo y la cadena de la puerta). <strong>Hecho.</strong></p>
+              </div>
+            </div>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/casa-de-la-cadena.png" alt="Captura de verificación de Casa de la Cadena en Pinto" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF · Casa de la Cadena.</figcaption>
+            </figure>
+          </article>
+
+          <!-- Verificación 3: Mic Mic Eventos -->
+          <article class="card verification-card">
+            <div class="response-top">
+              <span class="card-tag tag-emerald">Verificación 3 · Hecho</span>
+              <a class="link-inline" href="https://micmiceventos.es/" target="_blank" rel="noopener noreferrer">micmiceventos.es ↗</a>
+            </div>
+            <h3>Mic Mic Eventos | Sala de Eventos y Cumpleaños</h3>
+            <div class="compare-cols">
+              <div>
+                <h4>Qué dijo la IA</h4>
+                <ul class="clean-list">
+                  <li>Dirección: C/ del Hospital, 5, local 1.</li>
+                  <li>Sala privada de 90 m², capacidad anunciada de hasta 45 personas.</li>
+                  <li>Dispone de calefacción, nevera, equipo de música, Wi-Fi, billar y futbolín.</li>
+                  <li>Nota: tarifa bajo presupuesto y confirmación directa de comida propia.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Comprobación en la fuente externa</h4>
+                <p>La web muestra el aviso «Trabajando en nuestro sitio web» con formulario de contacto (nombre, email, teléfono opcional y mensaje) y accesos a WhatsApp, Instagram y llamada. Comprobado en la fuente que no publica tarifa y se gestiona mediante presupuesto. <strong>Hecho.</strong></p>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top: 1rem; gap: 0.85rem;">
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/mic-mic-eventos-1.png" alt="Captura de verificación 1 de Mic Mic Eventos" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF (1/2) · Mic Mic Eventos.</figcaption>
+            </figure>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/mic-mic-eventos-2.png" alt="Captura de verificación 2 de Mic Mic Eventos" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF (2/2) · Mic Mic Eventos.</figcaption>
+            </figure>
+            </div>
+          </article>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="response-top">
+            <span class="card-tag tag-blue">Capturas visuales</span>
+            <span class="muted">img/verificacion-fuentes-pinto.png</span>
+          </div>
+          <h3>Resumen visual de las fuentes verificadas en Pinto</h3>
+          <p class="muted">Vista comparativa de las tres fuentes reales comprobadas: Freeroom_Pinto, CRTM (líneas 1A / 1B) y Casa de la Cadena.</p>
+          <img src="img/verificacion-fuentes-pinto.png" alt="Verificación visual de fuentes reales en Pinto: Freeroom_Pinto, CRTM Líneas 1A/1B y Casa de la Cadena" style="border-radius: 12px; border: 1px solid var(--border); margin-top: 0.75rem; width: 100%; height: auto;">
+        </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 6: Comprobación especial del Grupo 8 — Transporte público -->
+    <section class="section section-alt" id="transporte">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 · Comprobación especial del Grupo 8</span>
+          <h2>Transporte público en Pinto: horarios y tarifas</h2>
+          <p>
+            Como las actividades propuestas son dentro de Pinto, la IA plantea ir andando, aunque también es posible utilizar las líneas circulares urbanas <strong>1A</strong> y <strong>1B</strong> (Autómnibus Interurbanos, S.A. · Consorcio Regional de Transportes de Madrid).
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Información del transporte público de Pinto">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-1a" data-tab-group="transport" data-tab-target="panel-1a">Línea 1A Circular</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-1b" data-tab-group="transport" data-tab-target="panel-1b">Línea 1B Circular</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-tarifas" data-tab-group="transport" data-tab-target="panel-tarifas">Tarifas CRTM 2026</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-comparativa" data-tab-group="transport" data-tab-target="panel-comparativa">IA vs. Real</button>
+        </div>
+
+        <!-- Panel 1A -->
+        <div class="tab-panel is-active card" id="panel-1a" role="tabpanel" data-tab-group="transport">
+          <div class="response-top">
+            <span class="card-tag tag-blue">Línea 1A · Zona B2 Pinto</span>
+            <span class="muted">Operador: Autómnibus Interurbanos, S.A. · Tel. 91 875 20 18</span>
+          </div>
+
+          <h3>Recorrido</h3>
+          <div class="stops-list" aria-label="Paradas de la línea 1A">
+            <span class="stop-chip stop-main">Av. Juan Pablo II</span>
+            <span class="stop-chip">P.º de las Artes</span>
+            <span class="stop-chip">Asturias</span>
+            <span class="stop-chip">Av. Naciones</span>
+            <span class="stop-chip">Pza. David Martín</span>
+            <span class="stop-chip">Av. Europa</span>
+            <span class="stop-chip">Cataluña</span>
+            <span class="stop-chip">Alpujarras</span>
+            <span class="stop-chip">Pablo Picasso</span>
+            <span class="stop-chip stop-main">Federico García Lorca</span>
+            <span class="stop-chip">Pedro Faura</span>
+            <span class="stop-chip">Ferrocarril (Cercanías Pinto)</span>
+            <span class="stop-chip">Antonio Tapies</span>
+            <span class="stop-chip">Pol. Ind. Pinto Estación*</span>
+            <span class="stop-chip">Pol. Ind. La Estación*</span>
+            <span class="stop-chip">María Blanchard</span>
+            <span class="stop-chip">Av. Pintor Antonio López</span>
+            <span class="stop-chip">Manuel de Falla</span>
+          </div>
+
+          <h3>Salidas desde Avenida Juan Pablo II</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Calendario</th>
+                  <th>Vigencia</th>
+                  <th>Frecuencias y horas de salida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Lunes a viernes laborables</strong></td>
+                  <td>1 sep – 31 jul</td>
+                  <td>
+                    <ul class="clean-list tight">
+                      <li>6:00<sup>P</sup>, 6:20, 6:40<sup>P</sup></li>
+                      <li>De 7:00 a 9:12: cada 12 min</li>
+                      <li>De 9:30 a 13:24: cada 18 min</li>
+                      <li>De 13:36 a 15:12: cada 12 min</li>
+                      <li>15:24<sup>P</sup>, 15:36, 15:48</li>
+                      <li>De 16:12 a 18:00: cada 12 min</li>
+                      <li>18:12<sup>P</sup>, 18:24, 18:36</li>
+                      <li>De 19:00 a 22:48: cada 12 min</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Lunes a viernes laborables</strong></td>
+                  <td>Agosto</td>
+                  <td>6:00, 6:25<sup>P</sup> · De 7:00 a 12:00 cada 30 min · 12:35, 13:10, 13:45, 14:20, 14:50, 15:20<sup>P</sup> · De 15:50 a 17:50 cada 30 min · De 18:25 a 23:05 cada 35 min</td>
+                </tr>
+                <tr>
+                  <td><strong>Sábados laborables, domingos y festivos</strong></td>
+                  <td>Todo el año</td>
+                  <td>De 7:00 a 12:00 cada 30 min · 12:35, 13:10, 13:45 · De 14:20 a 17:50 cada 30 min · De 18:25 a 23:05 cada 35 min · 23:35</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note-muted"><sup>P</sup> Pasa por los polígonos industriales Pinto Estación y La Estación. Sede operador: C/ Miguel Servet, 8, Pol. Ind. Rompecubas, Valdemoro (28341 Madrid).</p>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/linea-1a-pinto.png" alt="Horarios y recorrido oficial de la Línea 1A Circular de Pinto" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF · Línea 1A Circular de Pinto.</figcaption>
+            </figure>
+        </div>
+
+        <!-- Panel 1B -->
+        <div class="tab-panel card" id="panel-1b" role="tabpanel" data-tab-group="transport">
+          <div class="response-top">
+            <span class="card-tag tag-indigo">Línea 1B · Zona B2 Pinto</span>
+            <span class="muted">Circular inversa · Código hoja 160123</span>
+          </div>
+
+          <h3>Recorrido</h3>
+          <div class="stops-list" aria-label="Paradas de la línea 1B">
+            <span class="stop-chip stop-main">Av. Juan Pablo II</span>
+            <span class="stop-chip">P.º de las Artes</span>
+            <span class="stop-chip">Hispanidad</span>
+            <span class="stop-chip">Asturias</span>
+            <span class="stop-chip">Pza. David Martín</span>
+            <span class="stop-chip">Av. Europa</span>
+            <span class="stop-chip">Cataluña</span>
+            <span class="stop-chip">Alpujarras</span>
+            <span class="stop-chip">Pablo Picasso</span>
+            <span class="stop-chip stop-main">Sur (Polideportivo)</span>
+            <span class="stop-chip">Tanatorio Cementerio<sup>c</sup></span>
+            <span class="stop-chip">Cañada Real de Toledo</span>
+            <span class="stop-chip">Pza. Jaime Meric</span>
+            <span class="stop-chip">Av. Isabel La Católica</span>
+            <span class="stop-chip">Castilla</span>
+            <span class="stop-chip">Cataluña</span>
+            <span class="stop-chip">Av. Pintor Antonio López</span>
+            <span class="stop-chip">Manuel de Falla</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h3>Salidas desde Av. Juan Pablo II</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Calendario</th>
+                      <th>Horarios</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>L-V laborables</strong><br><small class="muted">1 sep – 31 jul</small></td>
+                      <td>
+                        <ul class="clean-list tight">
+                          <li>6:10 a 13:40: cada 15 min</li>
+                          <li>14:05 a 16:35: cada 15 min</li>
+                          <li>16:45, 17:05, 17:15, 17:35, 17:45, 18:05, 18:15</li>
+                          <li>18:35 a 21:50: cada 15 min</li>
+                          <li>21:50 a 22:50: cada 30 min</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>L-V (agosto)</strong></td>
+                      <td>6:15 a 22:15 cada 30 min</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Sábados laborables</strong></td>
+                      <td>7:15 a 23:15 cada 30 min</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Domingos y festivos</strong></td>
+                      <td>7:15 a 9:45 cada 30 min · 10:10<sup>c</sup>, 10:50, 11:15, 11:45, 12:25<sup>c</sup> · 12:45 a 23:15 cada 30 min</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3>Paso aprox. por C/ Sur (Polideportivo)</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Calendario</th>
+                      <th>Horarios</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>L-V laborables</strong><br><small class="muted">1 sep – 31 jul</small></td>
+                      <td>
+                        <ul class="clean-list tight">
+                          <li>6:25 a 13:55: cada 15 min</li>
+                          <li>14:20 a 16:50: cada 15 min</li>
+                          <li>17:00, 17:20, 17:30, 17:50, 18:00, 18:20, 18:30</li>
+                          <li>18:50 a 22:05: cada 15 min</li>
+                          <li>22:05 a 23:05: cada 30 min</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>L-V (agosto)</strong></td>
+                      <td>6:30 a 22:30 cada 30 min</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Sábados laborables</strong></td>
+                      <td>7:30 a 23:30 cada 30 min</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Domingos y festivos</strong></td>
+                      <td>7:30 a 10:00 cada 30 min · 10:25, 11:05, 11:30, 12:00, 12:40 · 13:00 a 23:30 cada 30 min</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="note-muted"><sup>c</sup> Pasa por el Tanatorio Cementerio.</p>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/linea-1b-pinto.png" alt="Horarios y recorrido oficial de la Línea 1B Circular de Pinto" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF · Línea 1B Circular de Pinto.</figcaption>
+            </figure>
+        </div>
+
+        <!-- Panel Tarifas -->
+        <div class="tab-panel card" id="panel-tarifas" role="tabpanel" data-tab-group="transport">
+          <div class="response-top">
+            <span class="card-tag tag-emerald">Comprobación de tarifas · Hecho</span>
+            <a class="link-inline" href="https://www.crtm.es/billetes-y-tarifas/#Tarjetas" target="_blank" rel="noopener noreferrer">crtm.es/billetes-y-tarifas ↗</a>
+          </div>
+
+          <h3>Tarifas 2026 recogidas en el documento</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Título / Modalidad</th>
+                  <th class="num">Precio orientativo</th>
+                  <th>Notas recogidas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Billete sencillo urbano</strong></td>
+                  <td class="num">1,50 €</td>
+                  <td>Trayectos interurbanos: 3 € (pago con tarjeta bancaria).</td>
+                </tr>
+                <tr>
+                  <td><strong>Bono 10 viajes</strong></td>
+                  <td class="num">7,30 €</td>
+                  <td>Tarjeta Multi / títulos vigentes del consorcio.</td>
+                </tr>
+                <tr>
+                  <td><strong>Abono mensual (Zona B3 / C1 / C2)</strong></td>
+                  <td class="num">49,20 €</td>
+                  <td>Otras zonas indicadas: A (32,70 €), B1 (38,20 €), B2 (43,20 €).</td>
+                </tr>
+                <tr>
+                  <td><strong>Abono Joven (15–25 años)</strong></td>
+                  <td class="num">10,00 € / mes</td>
+                  <td>Válido en toda la región con bonificación prorrogada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-done">
+            <strong>Revisión de zona y tarifas en la web oficial del CRTM:</strong> Hecho.
+          </div>
+            <figure class="pdf-capture" style="margin: 1rem 0 0;">
+              <img src="img/tarifas-crtm-2026.png" alt="Captura de las tarifas del Consorcio Regional de Transportes de Madrid" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block;">
+              <figcaption class="note-muted" style="margin-top: 0.45rem;">Captura original del PDF · Tarifas CRTM 2026.</figcaption>
+            </figure>
+        </div>
+
+        <!-- Panel Comparativa IA vs Real -->
+        <div class="tab-panel card" id="panel-comparativa" role="tabpanel" data-tab-group="transport">
+          <h3>Comparativa directa: propuesta de la IA vs. web oficial</h3>
+          <p class="muted">Comprobación específica de la tarjeta del Grupo 8.</p>
+
+          <div class="done-block">
+            <strong>Comparativa de horarios y precios de transporte (IA vs. web oficial):</strong> Hecho.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 7: Conclusión -->
+    <section class="section" id="conclusion">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">07 · Cierre</span>
+          <h2>Conclusión (máximo 150 palabras)</h2>
+          <p>Apoyada directamente en los datos de la tabla comparativa (<code>5</code>, <code>16</code>, <code>20*</code> y <code>17</code> puntos).</p>
+        </div>
+
+        <div class="card">
+          <div id="conclusionFinal">
+            <div class="response-top">
+              <span class="card-tag tag-emerald">Conclusión final del Grupo 8 · Hecho</span>
+              <span class="word-counter is-ok" id="finalConclusionCount">120 / 150 palabras</span>
+            </div>
+            <p id="conclusionFinalText">Nuestra tabla comparativa demuestra que mejorar el prompt transforma el resultado. Al pasar del prompt débil (5/20, sin cifras) al estructurado con rol, datos, formato y restricciones (16/20), la nota subió 11 puntos y logró el máximo en formato (5/5). El meta-prompt alcanzó 20*/20 en ChatGPT, liderando los cuatro criterios. En cambio, ese mismo prompt en Gemini obtuvo 17/20: igualó adaptación y formato (5/5), pero bajó en restricciones (4/5) y en cifras coherentes (3/5). Esta diferencia confirma que un buen prompt ordena mejor la respuesta, pero no asegura exactitud numérica ni datos actualizados. Por eso, contrastar precios, condiciones y transporte en fuentes reales (Freeroom_Pinto, Casa de la Cadena, Mic Mic Eventos y las circulares 1A y 1B) sigue siendo imprescindible.</p>
+            <div class="hero-card-actions">
+              <button type="button" class="btn btn-small btn-secondary copy-btn" data-copy-target="conclusionFinalText">Copiar conclusión</button>
+            </div>
+          </div>
+
+          <div class="conclusion-helper">
+            <div class="card-header-inline">
+              <label for="conclusionInput"><strong>Borrador rápido con contador de palabras</strong> <span class="muted">(se guarda en local)</span></label>
+              <span id="wordCountDisplay" class="word-counter is-ok">120 / 150 palabras</span>
+            </div>
+            <textarea
+              id="conclusionInput"
+              class="textarea-field"
+              rows="5"
+              placeholder="Escribe o pega aquí el texto final si deseas contar las palabras (máx. 150)..."
+            >Nuestra tabla comparativa demuestra que mejorar el prompt transforma el resultado. Al pasar del prompt débil (5/20, sin cifras) al estructurado con rol, datos, formato y restricciones (16/20), la nota subió 11 puntos y logró el máximo en formato (5/5). El meta-prompt alcanzó 20*/20 en ChatGPT, liderando los cuatro criterios. En cambio, ese mismo prompt en Gemini obtuvo 17/20: igualó adaptación y formato (5/5), pero bajó en restricciones (4/5) y en cifras coherentes (3/5). Esta diferencia confirma que un buen prompt ordena mejor la respuesta, pero no asegura exactitud numérica ni datos actualizados. Por eso, contrastar precios, condiciones y transporte en fuentes reales (Freeroom_Pinto, Casa de la Cadena, Mic Mic Eventos y las circulares 1A y 1B) sigue siendo imprescindible.</textarea>
+            <div class="hero-card-actions">
+              <button type="button" class="btn btn-small btn-secondary copy-btn" data-copy-target="conclusionInput">Copiar borrador</button>
+              <button type="button" class="btn btn-small btn-ghost" id="clearConclusionBtn">Limpiar borrador</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Grupo 8</strong> · Práctica 13. El laboratorio de prompts · IES Calderón de la Barca (2.º DAM)</p>
+        <p class="muted">Material basado en el enunciado de <a href="https://mosqueteroweb.github.io/IAconceptos/practicas/practica-13/" target="_blank" rel="noopener noreferrer">IA de cero a modelo propio</a>.</p>
+      </div>
+      <a href="#inicio" class="btn btn-small btn-secondary">↑ Inicio</a>
+    </div>
+  </footer>
+
+  <!-- Botón flotante para volver arriba -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <!-- Aviso flotante (toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
